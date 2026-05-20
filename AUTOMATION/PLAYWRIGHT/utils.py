@@ -264,7 +264,7 @@ def choose_browser_profile(name: str = "default_desktop") -> dict[str, Any]:
         return random.choice(profiles)
     return {
         "locale": "pt-BR",
-        "timezone_id": "America/Cuiaba",
+        "timezone_id": "America/Sao_Paulo",
         "viewport": {"width": 1366, "height": 900},
         "device_scale_factor": 1,
         "is_mobile": False,

@@ -46,7 +46,7 @@ class PersistentSession:
             slow_mo=self.slow_mo,
             viewport=self.viewport,
             locale=self.profile.get("locale", "pt-BR"),
-            timezone_id=self.profile.get("timezone_id", "America/Cuiaba"),
+            timezone_id=self.profile.get("timezone_id", "America/Sao_Paulo"),
             device_scale_factor=self.profile.get("device_scale_factor", 1),
             is_mobile=self.profile.get("is_mobile", False),
             has_touch=self.profile.get("has_touch", False),

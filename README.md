@@ -1,5 +1,11 @@
 ﻿# Curriculo Bot AI
 
+[![CI](https://github.com/SadDako/curriculo-bot-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/SadDako/curriculo-bot-ai/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
+[![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
+[![Security: pre-commit](https://img.shields.io/badge/security-pre--commit-brightgreen.svg)](.pre-commit-config.yaml)
+
 Sistema de automacao assistida para encontrar, analisar e preparar candidaturas de tecnologia com scoring, memoria local, dashboard FastAPI e workflows em Markdown.
 
 O projeto foi desenhado para operar com revisao humana: ele organiza vagas, calcula aderencia, prepara curriculos/cartas/respostas e mantem historico local sem depender de APIs pagas de IA.
@@ -131,6 +137,14 @@ Este repositorio foi preparado para publicacao sem dados sensiveis.
 - CI executa compilacao Python e uma varredura basica contra chaves comuns.
 
 Veja tambem [SECURITY.md](SECURITY.md).
+
+## Contribuindo
+
+Contribuicoes sao bem-vindas. Antes de abrir um PR:
+
+- leia [CONTRIBUTING.md](CONTRIBUTING.md) para o fluxo de trabalho;
+- siga o [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md);
+- instale os hooks locais com `pre-commit install` para varredura de segredos antes do commit.
 
 ## Roadmap
 
