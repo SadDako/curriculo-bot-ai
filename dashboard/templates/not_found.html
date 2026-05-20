@@ -1,0 +1,12 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<header class="topbar">
+  <div>
+    <div class="eyebrow">404</div>
+    <h1 class="page-title">Vaga não encontrada</h1>
+    <p class="page-copy">Não localizei o registro {{ job_id }} em DATA/applications.json.</p>
+  </div>
+  <a class="btn" href="/">Voltar</a>
+</header>
+{% endblock %}

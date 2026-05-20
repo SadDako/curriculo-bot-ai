@@ -1,0 +1,27 @@
+﻿<article class="job-card {{ job.decision }}" id="job-card-{{ job.id }}">
+  <div class="job-card-top">
+    <div>
+      {% if job.score >= 85 %}
+        <div class="signal-pill hot">HOT MATCH</div>
+      {% elif job.score >= 75 %}
+        <div class="signal-pill">HIGH MATCH</div>
+      {% elif job.has_ghost %}
+        <div class="signal-pill amber">GHOST JOB</div>
+      {% endif %}
+      <div class="job-company">{{ job.company }}</div>
+      <a class="job-title" href="/jobs/{{ job.id }}">{{ job.title }}</a>
+    </div>
+    {% include "components/score_badge.html" %}
+  </div>
+
+  <div class="job-card-badges">
+    {% for tag in job.card_tags %}
+      <span class="mini-badge {{ tag.tone }}">{{ tag.label }}</span>
+    {% endfor %}
+  </div>
+
+  <div class="job-stack">{{ job.stack_values[:4] | join(", ") if job.stack_values else "Stack not detected" }}</div>
+  <div class="job-salary">{{ job.salary_text }}</div>
+
+  {% include "components/action_bar.html" %}
+</article>

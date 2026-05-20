@@ -1,0 +1,61 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI Recruiting Cockpit{% endblock %}</title>
+  <link rel="stylesheet" href="/static/tailwind.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+  <div class="ambient"></div>
+  <div class="app-shell">
+    {% include "components/sidebar_navigation.html" %}
+    <main class="main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <div class="command-palette" id="command-palette" aria-hidden="true">
+    <div class="command-box">
+      <div class="command-input">Command palette</div>
+      <a href="/" class="command-item">Dashboard <span>G then D</span></a>
+      <a href="/focus" class="command-item">Start Apply Session <span>F</span></a>
+      <a href="/analytics" class="command-item">Analytics <span>G then A</span></a>
+      <a href="/queue" class="command-item">Queue <span>G then Q</span></a>
+    </div>
+  </div>
+
+  <script>
+    const palette = document.getElementById("command-palette");
+    const closePalette = () => palette?.classList.remove("open");
+    document.addEventListener("keydown", (event) => {
+      if (event.target.matches("input, select, textarea")) {
+        if (event.key === "Escape") event.target.blur();
+        return;
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        palette?.classList.toggle("open");
+      }
+      if (event.key === "Escape") closePalette();
+      if (event.key === "/") {
+        event.preventDefault();
+        document.querySelector("[name='stack']")?.focus();
+      }
+      if (event.key.toLowerCase() === "f") window.location.href = "/focus";
+      if (event.key.toLowerCase() === "a") {
+        const el = document.querySelector("[name='apply_only']");
+        if (el) { el.checked = !el.checked; el.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+      if (event.key.toLowerCase() === "r") {
+        const el = document.querySelector("[name='remote']");
+        if (el) { el.checked = !el.checked; el.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+    });
+    palette?.addEventListener("click", (event) => {
+      if (event.target === palette) closePalette();
+    });
+  </script>
+</body>
+</html>

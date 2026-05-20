@@ -1,0 +1,16 @@
+﻿{% extends "base.html" %}
+
+{% block title %}{{ title }} · JobAgent{% endblock %}
+
+{% block content %}
+<header class="page-hero compact-hero">
+  <div>
+    <div class="eyebrow">{{ title }}</div>
+    <h1>{{ jobs|length }} candidates</h1>
+    <p>Operational cards grouped by decision. Actions stay one click away.</p>
+  </div>
+  <a class="btn btn-primary" href="/focus">Start Apply Session</a>
+</header>
+
+{% include "components/kanban_board.html" %}
+{% endblock %}

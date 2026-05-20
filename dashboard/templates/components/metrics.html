@@ -1,0 +1,32 @@
+﻿<section class="metric-grid">
+  <div class="metric-card">
+    <div class="metric-label">Hoje</div>
+    <div class="metric-value num">{{ metrics.today_jobs }}</div>
+    <div class="metric-note">análises/updates</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">APPLY</div>
+    <div class="metric-value num">{{ metrics.decisions.get('apply', 0) }}</div>
+    <div class="metric-note">{{ metrics.apply_rate }}% da base</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">SAVE</div>
+    <div class="metric-value num">{{ metrics.decisions.get('save', 0) }}</div>
+    <div class="metric-note">fila promissora</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">REVIEW</div>
+    <div class="metric-value num">{{ metrics.decisions.get('review', 0) }}</div>
+    <div class="metric-note">triagem humana</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">REJECT</div>
+    <div class="metric-value num">{{ metrics.decisions.get('reject', 0) + metrics.decisions.get('invalid', 0) }}</div>
+    <div class="metric-note">baixo sinal/risco</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-label">Score / Conf.</div>
+    <div class="metric-value num">{{ metrics.avg_score }} / {{ metrics.avg_confidence }}</div>
+    <div class="metric-note">médias filtradas</div>
+  </div>
+</section>

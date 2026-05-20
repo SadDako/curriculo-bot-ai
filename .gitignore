@@ -1,0 +1,93 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+*.env
+secrets.*
+*.secret
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Playwright/session data
+.sessions/
+storage_state*.json
+cookies*.json
+playwright-report/
+test-results/
+screenshots/
+
+# Generated sensitive/browser artifacts
+*.har
+*.zip
+*.log
+*.tmp
+
+# Local user data and generated artifacts
+DATA/**
+!DATA/
+!DATA/.gitkeep
+!DATA/memory/
+!DATA/memory/.gitkeep
+JOBS/**
+!JOBS/
+!JOBS/.gitkeep
+!JOBS/pending/
+!JOBS/pending/.gitkeep
+!JOBS/saved/
+!JOBS/saved/.gitkeep
+!JOBS/applied/
+!JOBS/applied/.gitkeep
+!JOBS/rejected/
+!JOBS/rejected/.gitkeep
+GENERATED/**
+!GENERATED/
+!GENERATED/.gitkeep
+LOGS/**
+!LOGS/
+!LOGS/.gitkeep
+ANALYTICS/**
+!ANALYTICS/
+!ANALYTICS/.gitkeep
+PROFILE/**
+!PROFILE/
+!PROFILE/.gitkeep
+RESUMES/**
+!RESUMES/
+!RESUMES/.gitkeep
+LINKEDIN/**
+!LINKEDIN/
+!LINKEDIN/.gitkeep
+TASKS/**
+!TASKS/
+!TASKS/.gitkeep
+SYSTEM/MEMORY/**
+!SYSTEM/MEMORY/
+!SYSTEM/MEMORY/.gitkeep
+
+# Databases, dumps and local backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+*.backup
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

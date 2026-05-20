@@ -1,0 +1,29 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Timeline · JobAgent{% endblock %}
+
+{% block content %}
+<header class="page-hero compact-hero">
+  <div>
+    <div class="eyebrow">Timeline</div>
+    <h1>Operational history</h1>
+    <p>Capture, analysis, preparation and manual updates in one clean stream.</p>
+  </div>
+</header>
+
+<section class="timeline-stream">
+  {% for event in events %}
+    <a class="timeline-card" href="/jobs/{{ event.job.id }}">
+      <span class="timeline-dot"></span>
+      <div>
+        <div class="timeline-label">{{ event.label }}</div>
+        <strong>{{ event.job.company }}</strong>
+        <p>{{ event.job.title }}</p>
+        <span class="timeline-time">{{ event.time }}</span>
+      </div>
+    </a>
+  {% else %}
+    <div class="empty-column">No timeline events found.</div>
+  {% endfor %}
+</section>
+{% endblock %}

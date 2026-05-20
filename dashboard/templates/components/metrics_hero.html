@@ -1,0 +1,28 @@
+﻿<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Today</div>
+    <h1>{{ metrics.decisions.get('apply', 0) }} hot matches</h1>
+    <p>Prioritize the strongest candidates, move fast, keep the pipeline local.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="/focus">Start Apply Session</a>
+      <a class="btn btn-soft btn-lg" href="/analytics">View Analytics</a>
+    </div>
+  </div>
+  <div class="hero-rank">
+    {% for job in jobs[:2] %}
+      <a class="hero-rank-item" href="/jobs/{{ job.id }}">
+        <span class="num">{{ job.score }}</span>
+        <span>{{ job.company }}</span>
+      </a>
+    {% else %}
+      <div class="hero-rank-item"><span class="num">0</span><span>No candidates yet</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="hero-metrics">
+  <div><strong class="num">{{ metrics.avg_score }}</strong><span>Avg score</span></div>
+  <div><strong class="num">{{ metrics.avg_confidence }}</strong><span>Avg confidence</span></div>
+  <div><strong class="num">{{ metrics.apply_rate }}%</strong><span>Apply rate</span></div>
+  <div><strong class="num">{{ metrics.success_rate_manual }}%</strong><span>Manual success</span></div>
+</section>

@@ -1,0 +1,39 @@
+﻿<div id="job-table-panel" class="panel">
+  <div class="panel-header">
+    <div>
+      <div class="panel-title">Tabela operacional</div>
+      <div class="muted">{{ jobs|length }} vaga(s) no filtro atual</div>
+    </div>
+    <div class="live-chip"><span class="status-dot"></span> leitura local</div>
+  </div>
+  <div class="table-wrap">
+    <table class="job-table">
+      <thead>
+        <tr>
+          <th>Score</th>
+          <th>Conf.</th>
+          <th>Empresa</th>
+          <th>Vaga</th>
+          <th>Salary estimate</th>
+          <th>Contract</th>
+          <th>Senioridade</th>
+          <th>Stack principal</th>
+          <th>Decision</th>
+          <th>Priority</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in jobs %}
+          {% include "components/job_row.html" %}
+        {% else %}
+          <tr>
+            <td colspan="11">
+              <div class="panel-body muted">Nenhuma vaga encontrada para os filtros atuais.</div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+﻿<div class="action-bar">
+  <a class="btn btn-soft" href="/jobs/{{ job.id }}">Open Job</a>
+  {% if job.url %}<a class="btn btn-soft" href="{{ job.url }}" target="_blank" rel="noreferrer">LinkedIn</a>{% endif %}
+  {% if job.paths.resume %}<a class="btn btn-soft" href="/artifact?path={{ job.paths.resume | urlencode }}" target="_blank">Resume</a>{% endif %}
+  {% if job.paths.cover %}<a class="btn btn-soft" href="/artifact?path={{ job.paths.cover | urlencode }}" target="_blank">Cover</a>{% endif %}
+  <button class="btn btn-success" hx-post="/jobs/{{ job.id }}/status/applied?view=card" hx-target="#job-card-{{ job.id }}">Applied</button>
+  <button class="btn btn-danger" hx-post="/jobs/{{ job.id }}/status/reject?view=card" hx-target="#job-card-{{ job.id }}">Reject</button>
+  <button class="btn btn-soft" hx-post="/jobs/{{ job.id }}/status/save?view=card" hx-target="#job-card-{{ job.id }}">Save</button>
+</div>

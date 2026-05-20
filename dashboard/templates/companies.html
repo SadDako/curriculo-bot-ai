@@ -1,0 +1,34 @@
+﻿{% extends "base.html" %}
+{% from "components/bars.html" import bars %}
+
+{% block title %}Companies · JobAgent{% endblock %}
+
+{% block content %}
+<header class="page-hero compact-hero">
+  <div>
+    <div class="eyebrow">Companies</div>
+    <h1>Company intelligence</h1>
+    <p>Recurring companies from applications and local memory.</p>
+  </div>
+</header>
+
+<section class="content-grid">
+  <div class="panel soft-panel">
+    <div class="panel-header"><div class="panel-title">Most frequent</div></div>
+    <div class="panel-body">{{ bars(metrics.top_companies, "warning") }}</div>
+  </div>
+  <div class="panel soft-panel">
+    <div class="panel-header"><div class="panel-title">Memory</div></div>
+    <div class="panel-body company-list">
+      {% for company in memory.companies or [] %}
+        <a class="company-item" href="/?stack=&min_score=0">
+          <strong>{{ company.name }}</strong>
+          <span>{{ company.last_decision or "unknown" }} · score {{ company.last_score or 0 }}</span>
+        </a>
+      {% else %}
+        <p class="muted">No company memory yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

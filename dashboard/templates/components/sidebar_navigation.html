@@ -1,0 +1,41 @@
+﻿<aside class="sidebar">
+  <a class="brand" href="/">
+    <span class="brand-mark">JA</span>
+    <span>
+      <span class="brand-title">AI Recruiting</span>
+      <span class="brand-subtitle">Cockpit</span>
+    </span>
+  </a>
+
+  <nav class="nav">
+    {% set items = [
+      ("dashboard", "/", "Dashboard", "D"),
+      ("queue", "/queue", "Queue", "Q"),
+      ("apply", "/apply", "Apply", "A"),
+      ("saved", "/saved", "Saved", "S"),
+      ("analytics", "/analytics", "Analytics", "N"),
+      ("companies", "/companies", "Companies", "C"),
+      ("timeline", "/timeline", "Timeline", "T"),
+      ("settings", "/settings", "Settings", "P")
+    ] %}
+    {% for key, href, label, icon in items %}
+      <a class="nav-link {% if active == key %}active{% endif %}" href="{{ href }}">
+        <span class="nav-icon">{{ icon }}</span>
+        <span>{{ label }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+
+  <div class="sidebar-card">
+    <div class="sidebar-card-title">Focus Mode</div>
+    <p>One candidate at a time. No noise.</p>
+    <a class="btn btn-primary btn-full" href="/focus">Start Apply Session</a>
+  </div>
+
+  <div class="shortcut-panel">
+    <div><span class="kbd">Ctrl K</span> command palette</div>
+    <div><span class="kbd">F</span> focus mode</div>
+    <div><span class="kbd">/</span> stack filter</div>
+    <div><span class="kbd">R</span> remote only</div>
+  </div>
+</aside>

@@ -1,0 +1,39 @@
+﻿<form class="filters compact" hx-get="/kanban" hx-target="#kanban-board" hx-trigger="change">
+  <div class="field">
+    <label>Score mínimo</label>
+    <input class="input" type="number" name="min_score" min="0" max="100" value="{{ filters.get('min_score', 0) }}">
+  </div>
+  <div class="field">
+    <label>Stack</label>
+    <input class="input" type="search" name="stack" value="{{ filters.get('stack', '') }}" placeholder="python, react, aws">
+  </div>
+  <div class="field">
+    <label>Contrato</label>
+    <select class="select" name="contract">
+      <option value="">Todos</option>
+      {% for value in ['CLT', 'PJ', 'freelancer', 'contract', 'unknown'] %}
+        <option value="{{ value }}" {% if filters.get('contract') == value %}selected{% endif %}>{{ value }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label>Senioridade</label>
+    <select class="select" name="seniority">
+      <option value="">Todas</option>
+      {% for value in ['entry', 'mid', 'senior', 'unknown'] %}
+        <option value="{{ value }}" {% if filters.get('seniority') == value %}selected{% endif %}>{{ value }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label>Priority</label>
+    <select class="select" name="priority">
+      <option value="">Todas</option>
+      {% for value in ['high', 'medium', 'low'] %}
+        <option value="{{ value }}" {% if filters.get('priority') == value %}selected{% endif %}>{{ value }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <label class="toggle"><input type="checkbox" name="remote" {% if filters.get('remote') == 'on' %}checked{% endif %}> Remoto</label>
+  <label class="toggle"><input type="checkbox" name="apply_only" {% if filters.get('apply_only') == 'on' %}checked{% endif %}> APPLY only</label>
+</form>

@@ -1,0 +1,19 @@
+﻿<section class="kanban-column {{ column.key }}">
+  <div class="kanban-header">
+    <div>
+      <div class="kanban-title">{{ column.label }}</div>
+      <div class="kanban-subtitle">{{ column.count }} candidates</div>
+    </div>
+    <span class="column-dot"></span>
+  </div>
+  <div class="kanban-list">
+    {% for job in column.jobs %}
+      {% include "components/job_card.html" %}
+    {% else %}
+      <div class="empty-column">
+        <div class="skeleton"></div>
+        <p>No candidates here.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>

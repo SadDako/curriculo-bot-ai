@@ -1,0 +1,49 @@
+﻿<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Preview do dashboard Curriculo Bot AI">
+  <rect width="1200" height="675" fill="#F6F8FB"/>
+  <rect x="48" y="44" width="1104" height="587" rx="18" fill="#FFFFFF" stroke="#D8DEE9"/>
+  <rect x="48" y="44" width="232" height="587" rx="18" fill="#101828"/>
+  <text x="82" y="96" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="25" font-weight="700">Curriculo Bot AI</text>
+  <text x="82" y="124" fill="#A5B4FC" font-family="Arial, sans-serif" font-size="13">Job search cockpit</text>
+  <rect x="78" y="171" width="154" height="36" rx="8" fill="#344054"/>
+  <text x="96" y="194" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="14">Dashboard</text>
+  <text x="96" y="245" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="14">Queue</text>
+  <text x="96" y="289" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="14">Apply Focus</text>
+  <text x="96" y="333" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="14">Companies</text>
+  <text x="96" y="377" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="14">Timeline</text>
+  <text x="320" y="102" fill="#101828" font-family="Arial, sans-serif" font-size="28" font-weight="700">Pipeline de candidaturas</text>
+  <text x="320" y="130" fill="#667085" font-family="Arial, sans-serif" font-size="15">Triagem, scoring, artefatos e revisao humana em um unico cockpit local.</text>
+  <rect x="320" y="168" width="170" height="88" rx="10" fill="#ECFDF3" stroke="#ABEFC6"/>
+  <text x="342" y="202" fill="#027A48" font-family="Arial, sans-serif" font-size="14">Apply rate</text>
+  <text x="342" y="232" fill="#101828" font-family="Arial, sans-serif" font-size="30" font-weight="700">42%</text>
+  <rect x="510" y="168" width="170" height="88" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="532" y="202" fill="#175CD3" font-family="Arial, sans-serif" font-size="14">Score medio</text>
+  <text x="532" y="232" fill="#101828" font-family="Arial, sans-serif" font-size="30" font-weight="700">78.4</text>
+  <rect x="700" y="168" width="170" height="88" rx="10" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="722" y="202" fill="#C2410C" font-family="Arial, sans-serif" font-size="14">Pendentes</text>
+  <text x="722" y="232" fill="#101828" font-family="Arial, sans-serif" font-size="30" font-weight="700">18</text>
+  <rect x="890" y="168" width="220" height="88" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="912" y="202" fill="#475467" font-family="Arial, sans-serif" font-size="14">Automacao</text>
+  <text x="912" y="232" fill="#101828" font-family="Arial, sans-serif" font-size="30" font-weight="700">Opt-in</text>
+  <rect x="320" y="292" width="234" height="270" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="344" y="328" fill="#101828" font-family="Arial, sans-serif" font-size="17" font-weight="700">APPLY</text>
+  <rect x="344" y="356" width="186" height="56" rx="8" fill="#FFFFFF" stroke="#D0D5DD"/>
+  <text x="360" y="381" fill="#101828" font-family="Arial, sans-serif" font-size="13" font-weight="700">Backend Python Jr</text>
+  <text x="360" y="401" fill="#667085" font-family="Arial, sans-serif" font-size="12">Score 91 · Remoto</text>
+  <rect x="344" y="430" width="186" height="56" rx="8" fill="#FFFFFF" stroke="#D0D5DD"/>
+  <text x="360" y="455" fill="#101828" font-family="Arial, sans-serif" font-size="13" font-weight="700">Automacao QA</text>
+  <text x="360" y="475" fill="#667085" font-family="Arial, sans-serif" font-size="12">Score 84 · Playwright</text>
+  <rect x="574" y="292" width="234" height="270" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="598" y="328" fill="#101828" font-family="Arial, sans-serif" font-size="17" font-weight="700">REVIEW</text>
+  <rect x="598" y="356" width="186" height="56" rx="8" fill="#FFFFFF" stroke="#D0D5DD"/>
+  <text x="614" y="381" fill="#101828" font-family="Arial, sans-serif" font-size="13" font-weight="700">Full Stack Jr</text>
+  <text x="614" y="401" fill="#667085" font-family="Arial, sans-serif" font-size="12">Score 73 · Validar stack</text>
+  <rect x="828" y="292" width="282" height="270" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="852" y="328" fill="#101828" font-family="Arial, sans-serif" font-size="17" font-weight="700">Insights</text>
+  <rect x="852" y="362" width="210" height="10" rx="5" fill="#CBD5E1"/>
+  <rect x="852" y="394" width="176" height="10" rx="5" fill="#CBD5E1"/>
+  <rect x="852" y="426" width="230" height="10" rx="5" fill="#CBD5E1"/>
+  <rect x="852" y="474" width="90" height="28" rx="14" fill="#DBEAFE"/>
+  <text x="874" y="493" fill="#175CD3" font-family="Arial, sans-serif" font-size="12">Python</text>
+  <rect x="954" y="474" width="86" height="28" rx="14" fill="#DCFCE7"/>
+  <text x="977" y="493" fill="#027A48" font-family="Arial, sans-serif" font-size="12">APIs</text>
+</svg>

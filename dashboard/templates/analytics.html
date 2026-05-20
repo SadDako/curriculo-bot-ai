@@ -1,0 +1,48 @@
+﻿{% extends "base.html" %}
+{% from "components/bars.html" import bars %}
+
+{% block title %}Analytics · JobAgent{% endblock %}
+
+{% block content %}
+<header class="page-hero">
+  <div>
+    <div class="eyebrow">Analytics</div>
+    <h1>Pipeline intelligence</h1>
+    <p>Clean operational signals from the local JobAgent workspace.</p>
+  </div>
+  <a class="btn btn-primary" href="/focus">Start Apply Session</a>
+</header>
+
+<section class="hero-metrics">
+  <div><strong class="num">{{ metrics.apply_rate }}%</strong><span>Apply rate</span></div>
+  <div><strong class="num">{{ metrics.success_rate_manual }}%</strong><span>Manual success</span></div>
+  <div><strong class="num">{{ metrics.avg_score }}</strong><span>Average score</span></div>
+  <div><strong class="num">{{ metrics.prepared }}</strong><span>Prepared docs</span></div>
+</section>
+
+<section class="content-grid">
+  <div class="panel soft-panel">
+    <div class="panel-header"><div class="panel-title">Recurring stacks</div></div>
+    <div class="panel-body">{{ bars(metrics.top_stacks, "success") }}</div>
+  </div>
+  <div class="panel soft-panel">
+    <div class="panel-header"><div class="panel-title">Recurring companies</div></div>
+    <div class="panel-body">{{ bars(metrics.top_companies, "warning") }}</div>
+  </div>
+  <div class="panel soft-panel">
+    <div class="panel-header"><div class="panel-title">Score distribution</div></div>
+    <div class="panel-body">{{ bars(metrics.score_distribution, "") }}</div>
+  </div>
+  <div class="panel soft-panel">
+    <div class="panel-header"><div class="panel-title">Decision mix</div></div>
+    <div class="panel-body">
+      {{ bars([
+        ("APPLY", metrics.decisions.get("apply", 0)),
+        ("SAVE", metrics.decisions.get("save", 0)),
+        ("REVIEW", metrics.decisions.get("review", 0)),
+        ("REJECT", metrics.decisions.get("reject", 0) + metrics.decisions.get("invalid", 0))
+      ], "danger") }}
+    </div>
+  </div>
+</section>
+{% endblock %}

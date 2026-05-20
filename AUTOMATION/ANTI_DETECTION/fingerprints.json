@@ -1,0 +1,38 @@
+﻿{
+  "schema_version": 1,
+  "purpose": "Human-paced browser consistency for safe, reviewed job search automation. Not for CAPTCHA bypass or identity falsification.",
+  "profiles": [
+    {
+      "name": "default_desktop",
+      "locale": "pt-BR",
+      "timezone_id": "America/Cuiaba",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "device_scale_factor": 1,
+      "is_mobile": false,
+      "has_touch": false,
+      "color_scheme": "light"
+    },
+    {
+      "name": "large_desktop",
+      "locale": "pt-BR",
+      "timezone_id": "America/Cuiaba",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "device_scale_factor": 1,
+      "is_mobile": false,
+      "has_touch": false,
+      "color_scheme": "light"
+    }
+  ],
+  "hard_limits": {
+    "stop_on_captcha": true,
+    "stop_on_security_challenge": true,
+    "no_final_submit": true,
+    "no_terms_acceptance": true
+  }
+}

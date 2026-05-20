@@ -1,0 +1,23 @@
+﻿<tr class="job-row" id="job-{{ job.id }}">
+  <td class="num">{{ job.score }}</td>
+  <td class="num">{{ job.confidence_score }}</td>
+  <td class="company-cell truncate">{{ job.company }}</td>
+  <td class="title-cell">
+    <a href="/jobs/{{ job.id }}" class="truncate">{{ job.title }}</a>
+    <div class="muted num">{{ job.linkedin_id or job.id }}</div>
+  </td>
+  <td class="truncate">{{ job.salary_text }}</td>
+  <td><span class="badge">{{ job.contract_type }}</span></td>
+  <td><span class="badge">{{ job.seniority_value }}</span></td>
+  <td class="stack-cell truncate">{{ job.stack_main }}</td>
+  <td><span class="badge {{ job.decision }}">{{ job.decision }}</span></td>
+  <td><span class="badge {{ job.priority }}">{{ job.priority }}</span></td>
+  <td>
+    <div class="button-strip">
+      <a class="btn btn-row" href="/jobs/{{ job.id }}">Ver</a>
+      <button class="btn btn-row btn-success" hx-post="/jobs/{{ job.id }}/status/applied" hx-target="#job-{{ job.id }}">Aplicada</button>
+      <button class="btn btn-row" hx-post="/jobs/{{ job.id }}/status/save" hx-target="#job-{{ job.id }}">Save</button>
+      <button class="btn btn-row btn-danger" hx-post="/jobs/{{ job.id }}/status/reject" hx-target="#job-{{ job.id }}">Reject</button>
+    </div>
+  </td>
+</tr>

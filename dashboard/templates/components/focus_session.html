@@ -1,0 +1,94 @@
+﻿<section id="focus-session" class="focus-session">
+  <div class="focus-topbar">
+    <div>
+      <div class="eyebrow">Candidate {{ index + 1 }} of {{ total }}</div>
+      <h1>{{ job.title }}</h1>
+      <p>{{ job.company }} · {{ job.salary_text }}</p>
+    </div>
+    <div class="focus-score">
+      <span class="num">{{ job.score }}</span>
+      <small>Score</small>
+    </div>
+  </div>
+
+  <div class="focus-grid">
+    <div class="focus-primary">
+      <div class="focus-card highlight">
+        <div class="section-kicker">AI Summary</div>
+        <ul class="clean-list">
+          {% for item in job.ai_summary or [] %}
+            <li>{{ item }}</li>
+          {% else %}
+            <li>No AI summary available.</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="focus-card">
+        <div class="section-kicker">Match Reasoning</div>
+        <p>{{ job.match_reasoning.explanation if job.match_reasoning else "No match reasoning available." }}</p>
+        <div class="split">
+          <div>
+            <h3>Positive signals</h3>
+            <ul class="clean-list">
+              {% if job.match_reasoning and job.match_reasoning.positive_points %}
+                {% for item in job.match_reasoning.positive_points %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              {% else %}
+                <li>No clear positive signal.</li>
+              {% endif %}
+            </ul>
+          </div>
+          <div>
+            <h3>Gaps</h3>
+            <ul class="clean-list">
+              {% if job.match_reasoning and job.match_reasoning.gaps %}
+                {% for item in job.match_reasoning.gaps %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              {% else %}
+                <li>No critical gap detected.</li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="focus-aside">
+      <div class="sticky-actions">
+        <div class="job-card-badges">
+          {% for tag in job.card_tags %}
+            <span class="mini-badge {{ tag.tone }}">{{ tag.label }}</span>
+          {% endfor %}
+        </div>
+        <div class="button-stack">
+          <a class="btn btn-primary" href="/jobs/{{ job.id }}">Open Job</a>
+          {% if job.url %}<a class="btn btn-soft" href="{{ job.url }}" target="_blank" rel="noreferrer">Open LinkedIn</a>{% endif %}
+          {% if job.paths.resume %}<a class="btn btn-soft" href="/artifact?path={{ job.paths.resume | urlencode }}" target="_blank">Open Resume</a>{% endif %}
+          {% if job.paths.cover %}<a class="btn btn-soft" href="/artifact?path={{ job.paths.cover | urlencode }}" target="_blank">Open Cover</a>{% endif %}
+          <button class="btn btn-success" hx-post="/jobs/{{ job.id }}/status/applied?view=focus" hx-target="#focus-session">Mark Applied</button>
+          <button class="btn btn-danger" hx-post="/jobs/{{ job.id }}/status/reject?view=focus" hx-target="#focus-session">Reject</button>
+          <button class="btn btn-soft" hx-post="/jobs/{{ job.id }}/status/save?view=focus" hx-target="#focus-session">Save</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="artifact-split">
+    <div class="artifact-card">
+      <div class="section-kicker">Resume</div>
+      <pre>{{ resume_preview }}</pre>
+    </div>
+    <div class="artifact-card">
+      <div class="section-kicker">Cover letter</div>
+      <pre>{{ cover_preview }}</pre>
+    </div>
+  </div>
+
+  <div class="focus-nav">
+    <a class="btn btn-soft {% if index <= 0 %}disabled{% endif %}" hx-get="/focus/session?index={{ index - 1 }}" hx-target="#focus-session">Previous</a>
+    <a class="btn btn-primary {% if index + 1 >= total %}disabled{% endif %}" hx-get="/focus/session?index={{ index + 1 }}" hx-target="#focus-session">Next candidate</a>
+  </div>
+</section>

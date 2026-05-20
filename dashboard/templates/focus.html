@@ -1,0 +1,13 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Focus Mode · JobAgent{% endblock %}
+
+{% block content %}
+<div class="focus-shell">
+  {% if job %}
+    {% include "components/focus_session.html" %}
+  {% else %}
+    {% include "components/focus_empty.html" %}
+  {% endif %}
+</div>
+{% endblock %}

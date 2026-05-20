@@ -1,0 +1,22 @@
+﻿{% extends "base.html" %}
+
+{% block title %}AI Recruiting Cockpit{% endblock %}
+
+{% block content %}
+{% include "components/metrics_hero.html" %}
+
+<section class="toolbar">
+  <div>
+    <div class="section-kicker">Pipeline</div>
+    <h2>Operational queue</h2>
+  </div>
+  <details class="filter-drawer">
+    <summary>Filters</summary>
+    <div class="filter-drawer-body">
+      {% include "components/filters.html" %}
+    </div>
+  </details>
+</section>
+
+{% include "components/kanban_board.html" %}
+{% endblock %}

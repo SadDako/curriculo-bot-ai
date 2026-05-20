@@ -1,0 +1,166 @@
+﻿{% extends "base.html" %}
+
+{% block title %}{{ job.title }} · JobAgent{% endblock %}
+
+{% block content %}
+<header class="page-hero">
+  <div>
+    <div class="eyebrow">{{ job.company }}</div>
+    <h1>{{ job.title }}</h1>
+    <p>
+      <span class="badge {{ job.decision }}">{{ job.decision }}</span>
+      <span class="badge {{ job.priority }}">{{ job.priority }}</span>
+      <span class="badge">{{ job.contract_type }}</span>
+      <span class="badge">{{ job.seniority_value }}</span>
+    </p>
+  </div>
+  <div class="focus-score">
+    <span class="num">{{ job.score }}</span>
+    <small>Score</small>
+  </div>
+</header>
+
+<section class="detail-layout">
+  <div>
+    <div class="section premium-section">
+      <div class="section-kicker">AI Summary</div>
+      <ul class="clean-list">
+        {% for item in job.ai_summary or [] %}
+          <li>{{ item }}</li>
+        {% else %}
+          <li>Resumo ainda nao disponivel para este registro.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="section premium-section">
+      <div class="section-kicker">Match Reasoning</div>
+      <p class="muted">{{ job.match_reasoning.explanation if job.match_reasoning else "Raciocinio de match nao disponivel." }}</p>
+      <div class="split">
+        <div>
+          <h2>Positive signals</h2>
+          <ul class="clean-list">
+            {% if job.match_reasoning and job.match_reasoning.positive_points %}
+              {% for item in job.match_reasoning.positive_points %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            {% else %}
+              <li>No clear positive signal.</li>
+            {% endif %}
+          </ul>
+        </div>
+        <div>
+          <h2>Gaps</h2>
+          <ul class="clean-list">
+            {% if job.match_reasoning and job.match_reasoning.gaps %}
+              {% for item in job.match_reasoning.gaps %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            {% else %}
+              <li>No critical gap detected.</li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section premium-section">
+      <div class="section-kicker">Risk Analysis</div>
+      <div class="risk-grid">
+        <div class="risk-score num">{{ job.risk_analysis.risk_score if job.risk_analysis else 0 }}</div>
+        <ul class="clean-list">
+          {% if job.risk_analysis and job.risk_analysis["items"] %}
+            {% for item in job.risk_analysis["items"] %}
+              <li><strong>{{ item.label }}</strong> · {{ item.severity }} · {{ item.evidence }}</li>
+            {% endfor %}
+          {% else %}
+            {% for risk in job.risks or [] %}
+              <li>{{ risk }}</li>
+            {% else %}
+              <li>Nenhum risco relevante detectado.</li>
+            {% endfor %}
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="section premium-section">
+      <div class="section-kicker">Stack Detectada</div>
+      <div class="stack-grid">
+        {% for category, values in (job.stack_detection or {}).items() %}
+          <div class="stack-tile">
+            <span>{{ category }}</span>
+            <strong>{{ values|join(", ") if values else "Nao identificado" }}</strong>
+          </div>
+        {% else %}
+          <p class="muted">Stack detectada nao disponivel.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="section premium-section">
+      <div class="section-kicker">Description</div>
+      <div class="description">{{ job.description or "Descricao nao disponivel." }}</div>
+    </div>
+
+    <div class="section premium-section">
+      <div class="section-kicker">Logs</div>
+      <div class="code-block">{% for line in job.logs %}{{ line }}
+{% else %}Nenhum log relacionado localizado.{% endfor %}</div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="section premium-section sticky-actions">
+      <div class="section-kicker">Actions</div>
+      <div class="job-card-badges">
+        {% for tag in job.card_tags %}
+          <span class="mini-badge {{ tag.tone }}">{{ tag.label }}</span>
+        {% endfor %}
+      </div>
+      <div class="metric-value num" style="font-size: 21px;">{{ job.salary_text }}</div>
+      <p class="muted">Contrato {{ job.contract_type }} · {{ job.work_model }}</p>
+      <div class="button-stack">
+        {% if job.url %}<a class="btn btn-primary" href="{{ job.url }}" target="_blank" rel="noreferrer">Open LinkedIn</a>{% endif %}
+        {% for label, key in [("Open report", "report"), ("Open resume", "resume"), ("Open cover", "cover"), ("Open answers", "answers"), ("HTML snapshot", "html")] %}
+          {% if job.paths[key] %}
+            <a class="btn btn-soft" href="/artifact?path={{ job.paths[key] | urlencode }}" target="_blank">{{ label }}</a>
+          {% endif %}
+        {% endfor %}
+        <form method="post" action="/jobs/{{ job.id }}/status/applied"><button class="btn btn-success btn-full">Mark applied</button></form>
+        <form method="post" action="/jobs/{{ job.id }}/status/reject"><button class="btn btn-danger btn-full">Reject</button></form>
+        <form method="post" action="/jobs/{{ job.id }}/status/save"><button class="btn btn-soft btn-full">Move to save</button></form>
+      </div>
+    </div>
+
+    <div class="section premium-section">
+      <div class="section-kicker">Timeline</div>
+      <div class="timeline-stream compact">
+        {% for item in job.timeline %}
+          <div class="timeline-card">
+            <span class="timeline-dot"></span>
+            <div>
+              <div class="timeline-label">{{ item.label }}</div>
+              <p>{{ item.detail }}</p>
+              <span class="timeline-time">{{ item.time }}</span>
+            </div>
+          </div>
+        {% else %}
+          <div class="muted">Timeline ainda sem eventos.</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="section premium-section">
+      <div class="section-kicker">Screenshot</div>
+      {% if job.paths.screenshot %}
+        <a href="/artifact?path={{ job.paths.screenshot | urlencode }}" target="_blank">
+          <img class="screenshot" src="/artifact?path={{ job.paths.screenshot | urlencode }}" alt="Screenshot da vaga">
+        </a>
+      {% else %}
+        <p class="muted">Nenhum screenshot localizado.</p>
+      {% endif %}
+    </div>
+  </aside>
+</section>
+{% endblock %}
